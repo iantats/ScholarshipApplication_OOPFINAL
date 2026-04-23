@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section narrow">
+  <div class="panel form-panel reveal">
+
+    <span class="eyebrow">Application Details</span>
+    <h1>{{ application.title }}</h1>
+
+    <span class="badge {{ application.status|lower }}">
+      {{ application.status }}
+    </span>
+
+    <div class="detail-grid">
+      <div>
+        <span>Name</span>
+        <strong>{{ application.full_name }}</strong>
+      </div>
+
+      <div>
+        <span>Student No.</span>
+        <strong>{{ application.student_no }}</strong>
+      </div>
+
+      <div>
+        <span>Course</span>
+        <strong>{{ application.course }}</strong>
+      </div>
+
+      <div>
+        <span>Year</span>
+        <strong>{{ application.year_level }}</strong>
+      </div>
+
+      <div>
+        <span>GWA</span>
+        <strong>{{ application.gwa }}</strong>
+      </div>
+
+      <div>
+        <span>Income</span>
+        <strong>₱{{ '%.2f'|format(application.household_income) }}</strong>
+      </div>
+
+      <div>
+        <span>Contact</span>
+        <strong>{{ application.contact }}</strong>
+      </div>
+
+      <div>
+        <span>Guardian</span>
+        <strong>{{ application.guardian_name }}</strong>
+      </div>
+    </div>
+
+    <h3>Address</h3>
+    <p>{{ application.address }}</p>
+
+    <h3>Statement</h3>
+    <p>{{ application.statement }}</p>
+
+    {% if application.document_path %}
+      <a
+        class="btn small"
+        href="{{ url_for('uploaded_file', filename=application.document_path) }}"
+        target="_blank"
+      >
+        View Uploaded File
+      </a>
+    {% endif %}
+
+    {% if application.remarks %}
+      <div class="notice">
+        <strong>Remarks:</strong> {{ application.remarks }}
+      </div>
+    {% endif %}
+
+    {% if user.role == 'admin' %}
+      <form class="review-form" method="POST">
+        <label>Status</label>
+        <select name="status">
+          <option {% if application.status == 'Pending' %}selected{% endif %}>
+            Pending
+          </option>
+          <option {% if application.status == 'Approved' %}selected{% endif %}>
+            Approved
+          </option>
+          <option {% if application.status == 'Rejected' %}selected{% endif %}>
+            Rejected
+          </option>
+        </select>
+
+        <label>Remarks</label>
+        <textarea name="remarks">
+{{ application.remarks or '' }}
+        </textarea>
+
+        <button class="btn primary" type="submit">
+          Update Status
+        </button>
+      </form>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

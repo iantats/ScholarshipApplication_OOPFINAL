@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="section narrow">
+    <form class="panel form-panel reveal" method="POST">
+        <span class="eyebrow">Account</span>
+        <h1>Profile settings</h1>
+        <div class="form-grid two"><div>
+            <label>Name</label>
+            <input name="name" required value="{{ user.name }}">
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input disabled value="{{ user.email }}">
+        </div>
+
+        <div>
+            <label>Course</label>
+            <input name="course" value="{{ user.course or '' }}"></div>
+            <div>
+                <label>Student Number</label>
+                <input name="student_no" value="{{ user.student_no or '' }}">
+            </div>
+
+                <div>
+                    <label>Contact</label>
+                    <input name="contact" value="{{ user.contact or '' }}">
+                </div>
+
+                    <div>
+                        <label>New Password</label>
+                        <input type="password" name="password" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+
+                <button class="btn primary" type="submit">Save Changes</button>
+            </form>
+        </section>
+        {% endblock %}

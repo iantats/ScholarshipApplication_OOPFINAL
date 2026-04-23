@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content reveal">
+        <span class="eyebrow">Global Reciprocal Colleges</span>
+        <h1>Scholarship support made faster, clearer, and easier.</h1>
+        <p>Browse available scholarships, submit applications online, and track every update from one responsive portal.</p>
+
+        <div class="hero-actions">
+            <a class="btn primary" href="{{ url_for('register') }}">Create Student Account</a>
+            <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+
+    <div class="hero-card reveal delay">
+        <img src="{{ url_for('static', filename='images/grc_logo.jpg') }}" alt="GRC Logo">
+        <h3>Admin Access</h3>
+        <p>Created automatically after database setup.</p>
+        <div class="credential-box">
+            <strong>Email:</strong>admin@grc.edu.ph<br>
+            <strong>Password:</strong>admin123</div>
+        </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">Open Grants</span>
+        <h2>Available scholarships</h2>
+    </div>
+
+    <div class="card-grid">
+        {% for s in scholarships %}
+        <article class="scholar-card reveal">
+            <div class="status open">{{ s.status }}</div>
+
+    <h3>{{ s.title }}</h3>
+    <p>{{ s.description }}</p>
+    <div class="meta-row">
+        <span>Amount</span>
+        <strong>₱{{ '%.2f'|format(s.amount) }}</strong>
+    </div>
+
+    <div class="meta-row"><span>Deadline</span>
+        <strong>{{ s.deadline }}</strong>
+    </div>
+        <a href="{{ url_for('login') }}" class="btn small">Apply</a>
+    </article>{% else %}
+        <div class="empty-state">No open scholarship yet.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="steps section compact">
+    <div class="step reveal"><span>1</span>
+        <h3>Register</h3><p>Create a student account.</p></div>
+        <div class="step reveal"><span>2</span><h3>Apply</h3>
+            <p>Submit details and requirements.</p></div>
+            <div class="step reveal"><span>3</span><h3>Track</h3><p>Monitor your application status.</p></div></section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="dashboard section">
+    <div class="dash-heading reveal">
+        <span class="eyebrow">Admin Control</span>
+        <h1>Scholarship Dashboard</h1>
+        <a class="btn primary" href="{{ url_for('scholarship_new') }}">Post Scholarship</a>
+    </div>
+
+        <div class="stats-grid">
+            <div class="stat reveal">
+            <span>{{ stats.students }}</span>
+            <p>Students</p>
+        </div>
+        
+        <div class="stat reveal">
+                <span>{{ stats.scholarships }}</span>
+                <p>Scholarships</p>
+            </div>
+            
+                <div class="stat reveal">
+                    <span>{{ stats.pending }}</span>
+                    <p>Pending</p>
+                </div>
+                
+                <div class="stat reveal">
+                        <span>{{ stats.approved }}</span>
+                        <p>Approved</p>
+                    </div>
+                </div>
+                        <div class="panel reveal">
+                            <div class="panel-head">
+                                <h2>Recent applications</h2>
+                                <a href="{{ url_for('admin_applications') }}">View all</a>
+                            </div>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Student</th>
+                                                <th>Scholarship</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for r in recent %}
+                                            <tr>
+                                                <td>{{ r.name }}</td>
+                                                <td>{{ r.title }}</td>
+                                                <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+                                                <td>{{ r.created_at }}</td>
+                                                <td><a href="{{ url_for('application_view', aid=r.id) }}">Review</a></td>
+                                            </tr>
+                                            {% else %}
+                                                <tr><td colspan="5">No applications yet.</td></tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+                        {% endblock %}

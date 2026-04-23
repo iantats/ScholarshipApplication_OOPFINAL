@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="section">
+    <div class="dash-heading reveal">
+        <span class="eyebrow">Scholarships</span
+            ><h1>Programs and grants</h1>
+            {% if user.role == 'admin' %}
+            <a class="btn primary" href="{{ url_for('scholarship_new') }}">New Scholarship</a>
+            {% endif %}
+        </div>
+        
+        <div class="card-grid">
+            {% for s in scholarships %}
+            <article class="scholar-card reveal">
+
+                <div class="status {{ s.status|lower }}">{{ s.status }}</div>
+                <h3>{{ s.title }}</h3>
+                <p>{{ s.description }}</p>
+
+                <div class="meta-row">
+                    <span>Amount</span>
+                    <strong>₱{{ '%.2f'|format(s.amount) }}</strong>
+                </div>
+
+                <div class="meta-row">
+                    <span>Slots</span>
+                    <strong>{{ s.slots }}</strong>
+                </div>
+
+                <div class="meta-row">
+                    <span>Deadline</span>
+                    <strong>{{ s.deadline }}</strong>
+                </div>
+
+                <details>
+                    <summary>Requirements</summary>
+                    <p>{{ s.requirements }}</p>
+                </details>
+
+                <div class="card-actions">
+                    {% if user.role == 'admin' %}
+                    <a class="btn small" href="{{ url_for('scholarship_edit', sid=s.id) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('scholarship_delete', sid=s.id) }}" onsubmit="return confirm('Delete this scholarship?')">
+                        <button class="btn danger small" type="submit">Delete</button>
+                    </form>{% elif s.status == 'Open' %}
+                    <a class="btn small" href="{{ url_for('apply', sid=s.id) }}">Apply</a>
+                    {% endif %}
+                </div>
+            </article>
+            {% else %}
+            <div class="empty-state">No scholarships available.</div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endblock %}

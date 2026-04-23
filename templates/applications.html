@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+    <div class="dash-heading reveal">
+        <span class="eyebrow">Applications</span>
+        <h1>{{ 'All applications' if mode == 'admin' else 'My applications' }}</h1>
+    </div>
+    {% if mode == 'admin' %}
+    <div class="filter-tabs reveal">
+        <a class="{{ 'active' if not status }}" href="{{ url_for('admin_applications') }}">All</a>
+        <a class="{{ 'active' if status=='Pending' }}" href="{{ url_for('admin_applications', status='Pending') }}">Pending</a>
+        <a class="{{ 'active' if status=='Approved' }}" href="{{ url_for('admin_applications', status='Approved') }}">Approved</a>
+        <a class="{{ 'active' if status=='Rejected' }}" href="{{ url_for('admin_applications', status='Rejected') }}">Rejected</a>
+    </div>
+    {% endif %}<div class="panel reveal">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scholarship</th>
+                        {% if mode == 'admin' %}
+                        <th>Student</th><th>Email</th>
+                        {% endif %}<th>Status</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in applications %}
+                    <tr>
+                        <td>{{ a.title }}</td>
+                        {% if mode == 'admin' %}
+                        <td>{{ a.name }}</td>
+                        <td>{{ a.email }}</td>
+                        {% endif %}
+                        <td>
+                            <span class="badge {{ a.status|lower }}">{{ a.status }}</span>
+                        </td>
+                        <td>{{ a.created_at }}</td>
+                        <td><a href="{{ url_for('application_view', aid=a.id) }}">Open</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No applications found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

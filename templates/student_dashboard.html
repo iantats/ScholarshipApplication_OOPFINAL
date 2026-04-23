@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="dashboard section">
+    <div class="dash-heading reveal">
+        <span class="eyebrow">Student Portal</span>
+        <h1>Track your scholarship journey</h1>
+        <a class="btn primary" href="{{ url_for('scholarships') }}">Browse Scholarships</a>
+    </div>
+
+    <div class="split-grid">
+        <div class="panel reveal">
+            <div class="panel-head">
+                <h2>My applications</h2>
+                <a href="{{ url_for('my_applications') }}">View all</a>
+            </div>{% for a in applications[:4] %}
+
+            <a class="list-item" href="{{ url_for('application_view', aid=a.id) }}">
+                <div>
+                    <strong>{{ a.title }}</strong><span>₱{{ '%.2f'|format(a.amount) }}</span>
+                </div>
+
+                <span class="badge {{ a.status|lower }}">{{ a.status }}</span>
+            </a>{% else %}
+
+            <p class="empty-state">You have no applications yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="panel reveal delay">
+            <div class="panel-head">
+                <h2>Open scholarships</h2>
+                <a href="{{ url_for('scholarships') }}">Browse</a>
+            </div>
+            {% for s in open_scholarships %}
+            <a class="list-item" href="{{ url_for('apply', sid=s.id) }}">
+                
+                <div>
+                    <strong>{{ s.title }}</strong>
+                    <span>Deadline: {{ s.deadline }}</span>
+                </div>
+                <span>Apply</span>
+            </a>{% else %}
+            <p class="empty-state">No open scholarship yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

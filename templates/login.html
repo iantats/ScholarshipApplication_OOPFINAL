@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<section class="auth-shell">
+    <form class="auth-card reveal" method="POST">
+        <img src="{{ url_for('static', filename='images/grc_logo.jpg') }}" alt="GRC Logo">
+
+        <h1>Welcome back</h1>
+        <p>Login to manage or track scholarship applications.</p>
+        <label>Email</label>
+
+        <input type="email" name="email" required>
+        <label>Password</label>
+
+        <input type="password" name="password" required>
+        <button class="btn primary full" type="submit">Login</button>
+        <p class="mini-link">No account yet? 
+            <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

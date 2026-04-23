@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="section narrow">
+    <form class="panel form-panel reveal" method="POST">
+        <span class="eyebrow">Admin</span>
+        <h1>{{ 'Edit' if scholarship else 'Post' }} scholarship</h1>
+        <label>Title</label>
+        <input name="title" required value="{{ scholarship.title if scholarship else '' }}">
+        <label>Description</label>
+        <textarea name="description" required>{{ scholarship.description if scholarship else '' }}</textarea>
+
+        <div class="form-grid two">
+            <div>
+                <label>Amount</label>
+                <input type="number" step="0.01" name="amount" required value="{{ scholarship.amount if scholarship else '' }}">
+            </div>
+            
+            <div>
+                <label>Slots</label>
+                <input type="number" name="slots" required value="{{ scholarship.slots if scholarship else '' }}">
+            </div>
+            
+            <div>
+                <label>Deadline</label>
+                <input type="date" name="deadline" required value="{{ scholarship.deadline if scholarship else '' }}">
+            </div>
+
+            <div>
+                <label>Status</label>
+                <select name="status">
+                    <option {% if scholarship and scholarship.status=='Open' %}selected{% endif %}>Open</option>
+                    <option {% if scholarship and scholarship.status=='Closed' %}selected{% endif %}>Closed</option>
+                </select>
+            </div>
+        </div>
+        
+        <label>Requirements</label>
+        <textarea name="requirements" required>{{ scholarship.requirements if scholarship else '' }}</textarea>
+        <button class="btn primary" type="submit">Save Scholarship</button></form></section>{% endblock %}
